@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-white selection:bg-[#C8102E] selection:text-white">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Rayo Vallecano | Web Oficial Premium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { headings: ["'Outfit'","sans-serif"], body: ["'DM Sans'","sans-serif"] },
+          colors: {
+            brand: { red:'#C8102E', redHover:'#A60D26', live:'#FF3B30' },
+            neutral: { 950:'#111111', 900:'#121212', 800:'#1A1A1A', 600:'#4B5563', 400:'#9CA3AF', 100:'#F3F4F6', 50:'#FAFAFA' }
+          },
+          animation: { 'fade-in':'fade-in 0.35s cubic-bezier(0.16,1,0.3,1) forwards', 'pulse-fast':'pulse 1s cubic-bezier(0.4,0,0.6,1) infinite' },
+          keyframes: { 'fade-in':{ '0%':{opacity:'0',transform:'translateY(12px)'}, '100%':{opacity:'1',transform:'translateY(0)'} } }
+        }
+      }
+    }
+  </script>
+  <style>
+    .hide-scrollbar::-webkit-scrollbar{display:none}
+    .hide-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+    body{-webkit-tap-highlight-color:transparent}
+  </style>
+</head>
+<body class="h-full font-body text-neutral-600 bg-white flex flex-col min-h-screen">
+
+  <!-- TOP BAR -->
+  <div class="w-full bg-[#C8102E] text-white py-2 px-6 text-xs font-semibold tracking-wider flex justify-between items-center z-50 relative">
+    <div class="flex items-center gap-3">
+      <span class="bg-white text-brand-red text-[9px] px-1.5 py-0.5 rounded font-bold uppercase animate-pulse-fast">ÚLTIMA HORA</span>
+      <span class="truncate">🏆 Rayo Vallecano: ¡Finalistas de la UEFA Conference League 2025/26! • Crystal Palace 1–0 Rayo</span>
+    </div>
+    <div class="hidden sm:flex items-center gap-4">
+      <a href="#" onclick="switchMainTab('tienda')" class="hover:underline flex items-center gap-1"><i class="ph-bold ph-shopping-bag"></i> Tienda Oficial</a>
+      <span>|</span>
+      <a href="#" class="hover:underline">Área Abonados</a>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-neutral-100 px-6 py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-4 cursor-pointer" onclick="switchMainTab('inicio')">
+        <img src="Escudo Rayo Vallecano.png"
+             onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/en/thumb/f/f6/Rayo_Vallecano_logo.svg/200px-Rayo_Vallecano_logo.svg.png';"
+             alt="Escudo Oficial Rayo Vallecano" class="w-10 h-12 object-contain transition-transform hover:scale-105">
+        <div>
+          <span class="font-headings font-black text-2xl tracking-tighter text-neutral-950 block leading-none">RAYO VALLECANO</span>
+          <span class="text-[10px] font-bold tracking-[0.2em] text-neutral-400 uppercase">Vallekas de Primera</span>
+        </div>
+      </div>
+      <nav class="hidden md:flex items-center gap-8">
+        <button onclick="switchMainTab('inicio')" id="web-btn-inicio" class="web-nav-btn text-brand-red font-bold text-sm uppercase tracking-wider relative py-2">Inicio<span class="absolute bottom-0 left-0 w-full h-[3px] bg-brand-red rounded-full transition-all duration-300" id="indicator-inicio"></span></button>
+        <button onclick="switchMainTab('equipo')" id="web-btn-equipo" class="web-nav-btn text-neutral-600 font-semibold text-sm uppercase tracking-wider relative py-2 hover:text-neutral-950 transition-colors">Equipo<span class="absolute bottom-0 left-0 w-0 h-[3px] bg-brand-red rounded-full transition-all duration-300" id="indicator-equipo"></span></button>
+        <button onclick="switchMainTab('club')" id="web-btn-club" class="web-nav-btn text-neutral-600 font-semibold text-sm uppercase tracking-wider relative py-2 hover:text-neutral-950 transition-colors">Club<span class="absolute bottom-0 left-0 w-0 h-[3px] bg-brand-red rounded-full transition-all duration-300" id="indicator-club"></span></button>
+        <button onclick="switchMainTab('tienda')" id="web-btn-tienda" class="web-nav-btn text-neutral-600 font-semibold text-sm uppercase tracking-wider relative py-2 hover:text-neutral-950 transition-colors">Tienda<span class="absolute bottom-0 left-0 w-0 h-[3px] bg-brand-red rounded-full transition-all duration-300" id="indicator-tienda"></span></button>
+        <button onclick="switchMainTab('aficion')" id="web-btn-aficion" class="web-nav-btn text-neutral-600 font-semibold text-sm uppercase tracking-wider relative py-2 hover:text-neutral-950 transition-colors">Afición<span class="absolute bottom-0 left-0 w-0 h-[3px] bg-brand-red rounded-full transition-all duration-300" id="indicator-aficion"></span></button>
+      </nav>
+      <div class="flex items-center gap-4">
+        <div class="flex items-center gap-2 bg-yellow-50 border border-yellow-200 px-3 py-1.5 rounded-full shadow-sm">
+          <span class="text-lg">🏆</span>
+          <span class="text-[10px] font-bold text-yellow-700 tracking-wider uppercase">Conference</span>
+        </div>
+        <button onclick="toggleMobileMenu()" class="md:hidden text-neutral-950 p-2 focus:outline-none">
+          <i class="ph-bold ph-list text-2xl" id="menu-icon"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-drawer" class="hidden md:hidden mt-4 border-t border-neutral-100 pt-4 animate-fade-in">
+      <div class="flex flex-col gap-3">
+        <button onclick="switchMainTab('inicio');toggleMobileMenu()" class="text-left text-brand-red font-bold py-2 px-3 rounded-lg bg-neutral-50 flex items-center justify-between"><span>INICIO</span><i class="ph-bold ph-caret-right text-xs"></i></button>
+        <button onclick="switchMainTab('equipo');toggleMobileMenu()" class="text-left text-neutral-600 font-semibold py-2 px-3 rounded-lg hover:bg-neutral-50 flex items-center justify-between"><span>EQUIPO</span><i class="ph-bold ph-caret-right text-xs"></i></button>
+        <button onclick="switchMainTab('club');toggleMobileMenu()" class="text-left text-neutral-600 font-semibold py-2 px-3 rounded-lg hover:bg-neutral-50 flex items-center justify-between"><span>CLUB</span><i class="ph-bold ph-caret-right text-xs"></i></button>
+        <button onclick="switchMainTab('tienda');toggleMobileMenu()" class="text-left text-neutral-600 font-semibold py-2 px-3 rounded-lg hover:bg-neutral-50 flex items-center justify-between"><span>TIENDA</span><i class="ph-bold ph-caret-right text-xs"></i></button>
+        <button onclick="switchMainTab('aficion');toggleMobileMenu()" class="text-left text-neutral-600 font-semibold py-2 px-3 rounded-lg hover:bg-neutral-50 flex items-center justify-between"><span>AFICIÓN</span><i class="ph-bold ph-caret-right text-xs"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-view-container" class="flex-grow">
+
+    <!-- ===== INICIO ===== -->
+    <section id="view-inicio" class="view-tab animate-fade-in block">
+      <div class="relative h-[500px] md:h-[620px] bg-neutral-950 overflow-hidden flex items-center">
+        <img src="Jugadores Rayo Vallecano.jpg"
+             onerror="this.onerror=null;this.src='https://images.pexels.com/photos/46798/the-ball-stadion-football-the-pitch-46798.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2';"
+             alt="Jugadores del Rayo Vallecano" class="absolute inset-0 w-full h-full object-cover object-top opacity-80">
+        <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/40 to-neutral-950/20"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-neutral-950/60 to-transparent"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6 w-full flex flex-col md:flex-row items-center justify-between gap-8">
+          <div class="text-white max-w-xl">
+            <span class="inline-block bg-yellow-400 text-neutral-950 text-[10px] font-black uppercase tracking-[0.25em] px-3 py-1 rounded mb-4 shadow-md">🏆 FINALISTAS CONFERENCE LEAGUE</span>
+            <h1 class="font-headings text-4xl sm:text-6xl font-black tracking-tighter uppercase leading-none text-white">LA FRANJA <br><span class="text-brand-red">NUNCA</span> SE RINDE</h1>
+            <p class="text-sm sm:text-base font-medium text-neutral-200 mt-4 max-w-md leading-relaxed">El Rayo Vallecano ha escrito historia llegando a la final de la UEFA Conference League 2025/26. El orgullo de Vallekas, en Europa.</p>
+            <div class="mt-6 flex gap-3">
+              <button onclick="switchMainTab('equipo')" class="bg-brand-red hover:bg-brand-redHover text-white px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition-all">Ver Plantilla</button>
+              <button onclick="switchMainTab('tienda')" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition-all">Tienda Oficial</button>
+            </div>
+          </div>
+          <div class="bg-neutral-900/95 backdrop-blur text-white rounded-2xl p-6 md:p-7 w-full max-w-sm shadow-2xl border border-white/10">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+              <span class="text-[10px] font-bold tracking-[0.15em] text-neutral-400 uppercase">Final Conference League</span>
+              <span class="text-[9px] font-bold text-yellow-400 bg-yellow-400/10 px-2 py-0.5 rounded uppercase tracking-wider">27 MAY · Leipzig</span>
+            </div>
+            <div class="flex items-center justify-between py-4">
+              <div class="flex flex-col items-center gap-2 w-[40%] text-center">
+                <div class="w-14 h-14 bg-white/10 rounded-xl flex items-center justify-center border border-white/10">
+                  <i class="ph-bold ph-shield text-3xl text-blue-300"></i>
+                </div>
+                <span class="font-headings font-extrabold text-[11px] tracking-tight uppercase text-white">Crystal Palace</span>
+              </div>
+              <div class="text-center flex flex-col items-center">
+                <div class="font-headings font-black text-3xl text-white">1 – 0</div>
+                <div class="text-[9px] font-bold text-neutral-400 uppercase mt-1">FINAL</div>
+                <div class="text-[9px] text-neutral-500 mt-0.5">Mateta 62'</div>
+              </div>
+              <div class="flex flex-col items-center gap-2 w-[40%] text-center">
+                <img src="Escudo Rayo Vallecano.png"
+                     onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/en/thumb/f/f6/Rayo_Vallecano_logo.svg/200px-Rayo_Vallecano_logo.svg.png';"
+                     alt="Rayo" class="w-14 h-14 object-contain">
+                <span class="font-headings font-extrabold text-[11px] tracking-tight uppercase text-white">Rayo Vallecano</span>
+              </div>
+            </div>
+            <div class="bg-yellow-400/10 border border-yellow-400/20 rounded-xl p-3 text-center">
+              <p class="text-[10px] font-bold text-yellow-300 uppercase tracking-wider">¡Un camino histórico e inolvidable!</p>
+              <p class="text-[9px] text-neutral-400 mt-1">Temporada 2025/26 en la historia del Rayo</p>
+            </div>
+            <button onclick="switchMainTab('equipo')" class="w-full mt-4 bg-brand-red hover:bg-brand-redHover text-white py-3 rounded-xl font-bold tracking-wider text-xs uppercase transition-all flex items-center justify-center gap-2">
+              <i class="ph-bold ph-users text-base"></i> Ver Plantilla 25/26
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTICIAS -->
+      <div class="max-w-7xl mx-auto px-6 py-20">
+        <div class="flex items-center justify-between mb-8 border-b border-neutral-100 pb-4">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-neutral-400">Últimas Noticias</span>
+          <span class="text-[10px] text-neutral-400 font-medium">Mayo 2026</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="border border-neutral-100 rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col bg-neutral-50/50 group cursor-pointer">
+            <div class="h-48 overflow-hidden relative flex items-center justify-center" style="background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460)">
+              <div class="absolute inset-0 flex items-center justify-center opacity-20"><i class="ph-bold ph-trophy text-[120px] text-yellow-400"></i></div>
+              <div class="relative z-10 text-center px-4">
+                <div class="font-headings font-black text-4xl text-white">1 – 0</div>
+                <div class="text-yellow-400 text-[10px] font-bold uppercase tracking-widest mt-1">Final · Leipzig · 27 Mayo</div>
+              </div>
+              <div class="absolute top-4 left-4"><span class="bg-yellow-400 text-neutral-950 text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded">CONFERENCE LEAGUE</span></div>
+            </div>
+            <div class="p-6 flex-grow flex flex-col justify-between">
+              <div>
+                <span class="text-[10px] text-neutral-400 font-bold uppercase tracking-wider block mb-2">Hace 3 días</span>
+                <h3 class="font-headings text-lg font-black text-neutral-950 leading-snug group-hover:text-brand-red transition-colors">Crystal Palace 1–0 Rayo: final histórica para el franjirrojo</h3>
+                <p class="text-xs text-neutral-600 mt-2 line-clamp-2">El Rayo cayó ante Crystal Palace en la Red Bull Arena de Leipzig pero escribió una página dorada en su historia al llegar a la primera final europea del club.</p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-neutral-100 flex items-center justify-between text-xs font-bold text-neutral-900"><span>Leer artículo</span><i class="ph-bold ph-arrow-up-right"></i></div>
+            </div>
+          </div>
+          <div class="border border-neutral-100 rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col bg-neutral-50/50 group cursor-pointer">
+            <div class="h-48 overflow-hidden relative flex items-center justify-center" style="background:linear-gradient(135deg,#C8102E,#8B0000)">
+              <div class="absolute inset-0 opacity-10" style="background-image:repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 0,transparent 50%);background-size:20px 20px"></div>
+              <i class="ph-bold ph-shield-check text-[80px] text-white/20 relative z-10"></i>
+              <div class="absolute top-4 left-4"><span class="bg-white text-brand-red text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded">LALIGA • J38</span></div>
+            </div>
+            <div class="p-6 flex-grow flex flex-col justify-between">
+              <div>
+                <span class="text-[10px] text-neutral-400 font-bold uppercase tracking-wider block mb-2">23 Mayo 2026</span>
+                <h3 class="font-headings text-lg font-black text-neutral-950 leading-snug group-hover:text-brand-red transition-colors">Última jornada: el Rayo pelea hasta el final por Europa</h3>
+                <p class="text-xs text-neutral-600 mt-2 line-clamp-2">En Mendizorroza, el equipo de Íñigo Pérez disputó la jornada 38 de LaLiga buscando el puesto europeo, cerrando una temporada monumental en liga y Conference League.</p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-neutral-100 flex items-center justify-between text-xs font-bold text-neutral-900"><span>Leer artículo</span><i class="ph-bold ph-arrow-up-right"></i></div>
+            </div>
+          </div>
+          <div class="border border-neutral-100 rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col bg-neutral-50/50 group cursor-pointer">
+            <div class="h-48 overflow-hidden relative flex items-center justify-center bg-neutral-900">
+              <div class="absolute inset-0" style="background:linear-gradient(135deg,#111,#333)"></div>
+              <i class="ph-bold ph-microphone-stage text-[80px] text-white/10 relative z-10"></i>
+              <div class="absolute top-4 left-4"><span class="bg-neutral-700 text-white text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded">CLUB</span></div>
+            </div>
+            <div class="p-6 flex-grow flex flex-col justify-between">
+              <div>
+                <span class="text-[10px] text-neutral-400 font-bold uppercase tracking-wider block mb-2">Esta semana</span>
+                <h3 class="font-headings text-lg font-black text-neutral-950 leading-snug group-hover:text-brand-red transition-colors">Íñigo Pérez: "Este grupo merece el reconocimiento de Europa"</h3>
+                <p class="text-xs text-neutral-600 mt-2 line-clamp-2">El técnico franjirrojo valoró la trayectoria histórica en la Conference League y el futuro del proyecto deportivo para la temporada 2026/27.</p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-neutral-100 flex items-center justify-between text-xs font-bold text-neutral-900"><span>Leer artículo</span><i class="ph-bold ph-arrow-up-right"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EQUIPO ===== -->
+    <section id="view-equipo" class="view-tab animate-fade-in hidden">
+      <div class="bg-neutral-50 border-b border-neutral-100 py-12">
+        <div class="max-w-7xl mx-auto px-6">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#C8102E] block mb-1">Temporada 2025 / 2026</span>
+          <h2 class="font-headings text-4xl sm:text-5xl font-black tracking-tighter uppercase text-neutral-950">Primer Equipo</h2>
+          <p class="text-sm text-neutral-600 mt-2 max-w-xl">Plantilla real, clasificación final de LaLiga, calendario y estadísticas de la mejor temporada europea del Rayo Vallecano.</p>
+        </div>
+      </div>
+      <div class="max-w-7xl mx-auto px-6 py-6">
+        <div class="flex gap-3 overflow-x-auto hide-scrollbar border-b border-neutral-100 pb-4" id="filter-chips-container">
+          <button onclick="switchSubFilter('plantilla')" id="chip-plantilla" class="bg-neutral-950 text-white px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider whitespace-nowrap shadow-md transition-all">Plantilla</button>
+          <button onclick="switchSubFilter('calendario')" id="chip-calendario" class="bg-neutral-50 text-neutral-500 px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap border border-neutral-200 hover:border-neutral-300 transition-all">Calendario</button>
+          <button onclick="switchSubFilter('clasificacion')" id="chip-clasificacion" class="bg-neutral-50 text-neutral-500 px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap border border-neutral-200 hover:border-neutral-300 transition-all">Clasificación</button>
+          <button onclick="switchSubFilter('stats')" id="chip-stats" class="bg-neutral-50 text-neutral-500 px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap border border-neutral-200 hover:border-neutral-300 transition-all">Estadísticas</button>
+        </div>
+      </div>
+
+      <!-- PLANTILLA -->
+      <div id="subview-plantilla" class="sub-tab max-w-7xl mx-auto px-6 pb-20 space-y-8">
+        <div class="relative rounded-2xl overflow-hidden h-48 shadow-lg" style="background:linear-gradient(135deg,#C8102E,#8B0000)">
+          <div class="absolute inset-0 opacity-10" style="background-image:repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 0,transparent 50%);background-size:20px 20px"></div>
+          <div class="absolute bottom-6 left-6 text-white">
+            <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-white/70">VALLEKAS SQUAD · 25/26</span>
+            <h3 class="font-headings text-2xl md:text-3xl font-black uppercase leading-none mt-1">Plantilla Oficial · Íñigo Pérez</h3>
+          </div>
+        </div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-neutral-400 block border-b border-neutral-100 pb-2 mb-4">PORTEROS</span>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="flex items-center justify-between p-4 border border-neutral-100 rounded-xl bg-neutral-50 hover:border-neutral-200"><div class="flex items-center gap-4"><span class="font-mono font-black text-xl text-brand-red w-8 text-center">1</span><div><h4 class="font-headings font-bold text-sm text-neutral-950 uppercase">Dani Cárdenas</h4><p class="text-[10px] text-neutral-400 font-bold uppercase">Portero</p></div></div><span class="text-xs font-bold text-neutral-400">ESP</span></div>
+            <div class="flex items-center justify-between p-4 border border-neutral-100 rounded-xl bg-neutral-50 hover:border-neutral-200"><div class="flex items-center gap-4"><span class="font-mono font-black text-xl text-brand-red w-8 text-center">13</span><div><h4 class="font-headings font-bold text-sm text-neutral-950 uppercase">Augusto Batalla</h4><p class="text-[10px] text-neutral-400 font-bold uppercase">Portero</p></div></div><span class="text-xs font-bold text-neutral-400">ARG</span></div>
+          </div>
+        </div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-neutral-400 block border-b border-neutral-100 pb-2 mb-4">DEFENSAS</span>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="flex items-center justify-between p-4 border border-neutral-100 rounded-xl bg-neutral-50 hover:border-neutral-200"><div class="flex items-center gap-4"><span class="font-mono font-black text-xl text-brand-red w-8 text-center">2</span><div><h4 class="font-headings font-bold text-sm text-neutral-950 uppercase">Andrei Ratiu</h4><p class="text-[10px] text-neutral-400 font-bold uppercase">Lateral Der.</p></div></div><span class="text-xs font-bold text-neutral-400">ROU</span></div>
+            <div class="flex items-center justify-between p-4 border border-neutral-100 rounded-xl bg-neutral-50 hover:border-neutral-200"><div class="flex items-center gap-4"><span class="font-mono font-black text-xl text-brand-red w-8 text-center">3</span><div><h4 class="font-headings font-bold text-sm text-neutral-950 uppercase">Pep Chavarría</h4><p class="text-[10px] text-neutral-400 font-bold uppercase">Lateral Izq.</p></div></div><span class="text-xs font-bold text-neutral-400">ESP</span></div>
+            <div class="flex items-center justify-between p-4 border border-neutral-100 rounded-xl bg-neutral-50 hover:border-neutral-200"><div class="flex items-center gap-4"><span class="font-mono font-black text-xl text-brand-red w-8 text-center">5</span><div><h4 class="font-headings font-bold text-sm text-neutral-950 uppercase">Luiz Felipe</h4><p class="text-[10px] text-neutral-400 font-bold uppercase">Central</p></div></div><span class="text-xs font-bold text-neutral-400">ITA</span></div>
+            <div class="flex items-center justify-between p-4 border border-neutral-100 rounded-xl bg-neutral-50 hover:border-neutral-200"><div class="flex items-center gap-4"><span class="font-mono font-black text-xl text-brand-red w-8 text-center">20</span><div><h4 class="font-headings font-bold text-sm text-neutral-950 uppercase">Ivan Balliu</h4><p class="text-[10px] text-neutral-400 font-bold uppercase">Lateral Der.</p></div></div><span class="text-xs font-bold text-neutral-400">ALB</span></div>
+            <div class="flex items-center justify-between p-4 border border-neutral-100 rounded-xl bg-neutral-50 hover:border-neutral-200"><div class="flex items-center gap-4"><span class="font-mono font-black text-xl text-brand-red w-8 text-center">22</span><div><h4 class="font-headings font-bold text-sm text-neutral-950 uppercase">Alfonso Espino</h4><p class="text-[10px] text-neutral-400 font-bold uppercase">Lateral Izq.</p></div></div><span class="text-xs font-bold text-neutral-400">URU</span></div>
+            <div class="flex items-center justify-between p-4 border border-neutral-100 rounded-xl bg-neutral-50 hover:border-neutral-200"><div class="flex items-center gap-4"><span class="font-mono font-black text-xl text-brand-red w-8 text-center">24</span><div><h4 class="font-headings font-bold text-sm text-neutral-950 uppercase">Florian Lejeune</h4><p class="text-[10px] text-neutral-400 font-bold uppercase">Central</p></div></div><span class="text-xs font-bold text-neutral-400">FRA</span></div>
+            <div class="flex items-center justify-between p-4 border border-neutral-100 rounded-xl bg-neutral-50 hover:border-neutral-200"><div class="flex items-center gap-4"><span class="font-mono font-black text-xl text-brand-red w-8 text-center">32</span><div><h4 class="font-headings font-bold text-sm text-neutral-950 uppercase">Nobel Mendy</h4><p class="text-[10px] text-neutral-400 font-bold uppercase">Central</p></div></div><span class="text-xs font-bold text-neutral-400">SEN</span></div>
+          </div>
+        </div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-neutral-400 block border-b border-neutral-100 pb-2 mb-4">CENTROCAMPISTAS</span>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="flex items-center justify-between p-4 border border-neutral-100 rounded-xl bg-neutral-50 hover:border-neutral-200"><div class="flex items-center gap-4"><span class="font-mono font-black text-xl text-brand-red w-8 text-center">4</span><div><h4 class="font-headings font-bold text-sm text-neutral-950 uppercase">Pedro Díaz</h4><p class="text-[10px] text-neutral-400 font-bold uppercase">Pivote</p></div></div><span class="text-xs font-bold text-neutral-400">ESP</span></div>
+            <div class="flex items-center justify-between p-4 border border-neutral-100 rounded-xl bg-neutral-50 hover:border-neutral-200"><div class="flex items-center gap-4"><span class="font-mono font-black text-xl text-brand-red w-8 text-center">6</span><div><h4 class="font-headings font-bold text-sm text-neutral-950 uppercase">Pathé Ciss</h4><p class="text-[10px] text-neutral-400 font-bold uppercase">Mediocentro</p></div></div><span class="text-xs font-bold text-neutral-400">SEN</span></div>
+            <div class="flex items-center justify-between p-4 border border-neutral-100 rounded-xl bg-neutral-50 hover:border-neutral-200"><div class="flex items-center gap-4"><span class="font-mono font-black text-xl text-brand-red w-8 text-center">15</span><div><h4 class="font-headings font-bold text-sm text-neutral-950 uppercase">Gerard Gumbau</h4><p class="text-[10px] text-neutral-400 font-bold uppercase">Mediocentro</p></div></div><span class="text-xs font-bold text-neutral-400">ESP</span></div>
+            <div class="flex items-center justify-between p-4 border border-brand-red/30 rounded-xl bg-brand-red/5 hover:border-brand-red/50"><div class="flex items-center gap-4"><span class="font-mono font-black text-xl text-brand-red w-8 text-center">23</span><div><h4 class="font-headings font-bold text-sm text-neutral-950 uppercase">Óscar Valentín</h4><p class="text-[10px] text-brand-red font-black uppercase">Capitán · Pivote</p></div></div><span class="text-xs font-bold text-neutral-400">ESP</span></div>
+          </div>
+        </div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-neutral-400 block border-b border-neutral-100 pb-2 mb-4">DELANTEROS / MEDIAPUNTAS</span>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="flex items-center justify-between p-4 border border-neutral-100 rounded-xl bg-neutral-50 hover:border-neutral-200"><div class="flex items-center gap-4"><span class="font-mono font-black text-xl text-brand-red w-8 text-center">7</span><div><h4 class="font-headings font-bold text-sm text-neutral-950 uppercase">Isi Palazón</h4><p class="text-[10px] text-neutral-400 font-bold uppercase">Extremo Izq.</p></div></div><span class="text-xs font-bold text-neutral-400">ESP</span></div>
+            <div class="flex items-center justify-between p-4 border border-neutral-100 rounded-xl bg-neutral-50 hover:border-neutral-200"><div class="flex items-center gap-4"><span class="font-mono font-black text-xl text-brand-red w-8 text-center">17</span><div><h4 class="font-headings font-bold text-sm text-neutral-950 uppercase">Unai López</h4><p class="text-[10px] text-neutral-400 font-bold uppercase">Mediapunta</p></div></div><span class="text-xs font-bold text-neutral-400">ESP</span></div>
+            <div class="flex items-center justify-between p-4 border border-neutral-100 rounded-xl bg-neutral-50 hover:border-neutral-200"><div class="flex items-center gap-4"><span class="font-mono font-black text-xl text-brand-red w-8 text-center">18</span><div><h4 class="font-headings font-bold text-sm text-neutral-950 uppercase">Álvaro García</h4><p class="text-[10px] text-neutral-400 font-bold uppercase">Extremo Izq.</p></div></div><span class="text-xs font-bold text-neutral-400">ESP</span></div>
+            <div class="flex items-center justify-between p-4 border border-neutral-100 rounded-xl bg-neutral-50 hover:border-neutral-200"><div class="flex items-center gap-4"><span class="font-mono font-black text-xl text-brand-red w-8 text-center">19</span><div><h4 class="font-headings font-bold text-sm text-neutral-950 uppercase">Jorge de Frutos</h4><p class="text-[10px] text-neutral-400 font-bold uppercase">Extremo Der.</p></div></div><span class="text-xs font-bold text-neutral-400">ESP</span></div>
+            <div class="flex items-center justify-between p-4 border border-neutral-100 rounded-xl bg-neutral-50 hover:border-neutral-200"><div class="flex items-center gap-4"><span class="font-mono font-black text-xl text-brand-red w-8 text-center">9</span><div><h4 class="font-headings font-bold text-sm text-neutral-950 uppercase">Alexandre Alemão</h4><p class="text-[10px] text-neutral-400 font-bold uppercase">Delantero</p></div></div><span class="text-xs font-bold text-neutral-400">BRA</span></div>
+            <div class="flex items-center justify-between p-4 border border-neutral-100 rounded-xl bg-neutral-50 hover:border-neutral-200"><div class="flex items-center gap-4"><span class="font-mono font-black text-xl text-brand-red w-8 text-center">14</span><div><h4 class="font-headings font-bold text-sm text-neutral-950 uppercase">Carlos Martín</h4><p class="text-[10px] text-neutral-400 font-bold uppercase">Delantero</p></div></div><span class="text-xs font-bold text-neutral-400">ESP</span></div>
+          </div>
+        </div>
+        <div class="bg-neutral-50 border border-neutral-100 rounded-xl p-4 text-xs text-neutral-500 flex items-center gap-2">
+          <i class="ph-bold ph-info text-base text-brand-red"></i>
+          Entrenador: <strong class="text-neutral-900">Íñigo Pérez</strong> · Temporada 2025/2026
+        </div>
+      </div>
+
+      <!-- CALENDARIO -->
+      <div id="subview-calendario" class="sub-tab max-w-7xl mx-auto px-6 pb-20 hidden">
+        <h3 class="font-headings text-lg font-bold text-neutral-950 uppercase mb-6">Resultados y Partidos Clave · Temporada 25/26</h3>
+        <div class="space-y-3">
+          <div class="p-5 border border-yellow-200 rounded-2xl bg-yellow-50 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-4 w-full md:w-auto">
+              <div class="bg-yellow-400 text-neutral-950 p-3 rounded-xl text-center min-w-[70px]"><span class="font-mono font-black text-xl block leading-none">27</span><span class="text-[10px] font-bold uppercase">MAY</span></div>
+              <div>
+                <span class="text-[10px] font-bold text-yellow-700 uppercase bg-yellow-200 px-2 py-0.5 rounded">FINAL · CONFERENCE LEAGUE</span>
+                <h4 class="font-headings font-black text-base text-neutral-950 uppercase mt-1">Crystal Palace <span class="text-yellow-600">1–0</span> Rayo Vallecano</h4>
+                <p class="text-xs text-neutral-500 flex items-center gap-1 mt-1"><i class="ph ph-map-pin"></i> Red Bull Arena, Leipzig · Mateta 62'</p>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-yellow-700 bg-yellow-200 px-3 py-1 rounded-full">FINALISTAS 🏆</span>
+          </div>
+          <div class="p-5 border border-neutral-100 rounded-2xl bg-neutral-50 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-4 w-full md:w-auto">
+              <div class="bg-neutral-700 text-white p-3 rounded-xl text-center min-w-[70px]"><span class="font-mono font-black text-xl block leading-none">16</span><span class="text-[10px] font-bold uppercase">ABR</span></div>
+              <div>
+                <span class="text-[10px] font-bold text-neutral-500 uppercase bg-neutral-100 px-2 py-0.5 rounded">SEMIS CONF. LEAGUE (Vuelta)</span>
+                <h4 class="font-headings font-black text-base text-neutral-950 uppercase mt-1">AEK Athens vs Rayo Vallecano</h4>
+                <p class="text-xs text-neutral-500 mt-1">Rayo avanza a la final del torneo</p>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-green-700 bg-green-100 px-3 py-1 rounded-full">✓ Clasificado</span>
+          </div>
+          <div class="p-5 border border-neutral-100 rounded-2xl bg-neutral-50 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-4 w-full md:w-auto">
+              <div class="bg-neutral-700 text-white p-3 rounded-xl text-center min-w-[70px]"><span class="font-mono font-black text-xl block leading-none">12</span><span class="text-[10px] font-bold uppercase">MAR</span></div>
+              <div>
+                <span class="text-[10px] font-bold text-neutral-500 uppercase bg-neutral-100 px-2 py-0.5 rounded">1/8 CONF. LEAGUE (Ida, away)</span>
+                <h4 class="font-headings font-black text-base text-neutral-950 uppercase mt-1">Samsunspor 0–3 Rayo Vallecano</h4>
+                <p class="text-xs text-neutral-500 mt-1">Ndiaye 65' · Alemão · García — global 3-2</p>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-green-700 bg-green-100 px-3 py-1 rounded-full">✓ Victoria</span>
+          </div>
+          <div class="p-5 border border-neutral-100 rounded-2xl bg-neutral-50 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-4 w-full md:w-auto">
+              <div class="bg-neutral-700 text-white p-3 rounded-xl text-center min-w-[70px]"><span class="font-mono font-black text-xl block leading-none">15</span><span class="text-[10px] font-bold uppercase">FEB</span></div>
+              <div>
+                <span class="text-[10px] font-bold text-neutral-500 uppercase bg-neutral-100 px-2 py-0.5 rounded">LALIGA · J25</span>
+                <h4 class="font-headings font-black text-base text-neutral-950 uppercase mt-1">Rayo Vallecano <span class="text-green-600">3–0</span> Atlético Madrid</h4>
+                <p class="text-xs text-neutral-500 mt-1">De Frutos · Palazón · García — Estadio de Vallecas</p>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-green-700 bg-green-100 px-3 py-1 rounded-full">✓ Victoria</span>
+          </div>
+          <div class="p-5 border border-neutral-100 rounded-2xl bg-neutral-50 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-4 w-full md:w-auto">
+              <div class="bg-neutral-700 text-white p-3 rounded-xl text-center min-w-[70px]"><span class="font-mono font-black text-xl block leading-none">11</span><span class="text-[10px] font-bold uppercase">ENE</span></div>
+              <div>
+                <span class="text-[10px] font-bold text-neutral-500 uppercase bg-neutral-100 px-2 py-0.5 rounded">LALIGA · J19</span>
+                <h4 class="font-headings font-black text-base text-neutral-950 uppercase mt-1">Rayo Vallecano <span class="text-green-600">2–1</span> Mallorca</h4>
+                <p class="text-xs text-neutral-500 mt-1">De Frutos 4' · Palazón 42'(P) · Valentín 80'</p>
+              </div>
+            </div>
+            <span class="text-xs font-bold text-green-700 bg-green-100 px-3 py-1 rounded-full">✓ Victoria</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLASIFICACIÓN -->
+      <div id="subview-clasificacion" class="sub-tab max-w-7xl mx-auto px-6 pb-20 hidden">
+        <div class="flex items-center gap-2 mb-4 text-xs text-neutral-500 font-medium">
+          <i class="ph ph-info text-brand-red"></i>
+          Clasificación LaLiga EA Sports 2025/26 · Jornada 38 (temporada finalizada)
+        </div>
+        <div class="bg-white rounded-2xl overflow-hidden border border-neutral-100 shadow-md">
+          <table class="w-full text-left text-sm">
+            <thead><tr class="border-b border-neutral-200 text-neutral-400 font-bold uppercase tracking-[0.15em] text-xs bg-neutral-50"><th class="py-4 px-4 w-12 text-center">POS</th><th class="py-4 px-4">CLUB</th><th class="py-4 px-4 text-center">PJ</th><th class="py-4 px-4 text-center">G</th><th class="py-4 px-4 text-center">E</th><th class="py-4 px-4 text-center">P</th><th class="py-4 px-4 text-center">PTS</th></tr></thead>
+            <tbody class="divide-y divide-neutral-100 text-xs">
+              <tr class="text-neutral-600 hover:bg-neutral-50"><td class="py-3 px-4 text-center font-mono font-bold">1</td><td class="py-3 px-4 font-headings font-semibold">Barcelona</td><td class="py-3 px-4 text-center font-mono">38</td><td class="py-3 px-4 text-center">26</td><td class="py-3 px-4 text-center">3</td><td class="py-3 px-4 text-center">9</td><td class="py-3 px-4 text-center font-bold font-mono">81</td></tr>
+              <tr class="text-neutral-600 hover:bg-neutral-50"><td class="py-3 px-4 text-center font-mono font-bold">2</td><td class="py-3 px-4 font-headings font-semibold">Real Madrid</td><td class="py-3 px-4 text-center font-mono">38</td><td class="py-3 px-4 text-center">24</td><td class="py-3 px-4 text-center">4</td><td class="py-3 px-4 text-center">10</td><td class="py-3 px-4 text-center font-bold font-mono">76</td></tr>
+              <tr class="text-neutral-600 hover:bg-neutral-50"><td class="py-3 px-4 text-center font-mono font-bold">3</td><td class="py-3 px-4 font-headings font-semibold">Villarreal</td><td class="py-3 px-4 text-center font-mono">38</td><td class="py-3 px-4 text-center">21</td><td class="py-3 px-4 text-center">4</td><td class="py-3 px-4 text-center">13</td><td class="py-3 px-4 text-center font-bold font-mono">67</td></tr>
+              <tr class="text-neutral-600 hover:bg-neutral-50"><td class="py-3 px-4 text-center font-mono font-bold">4</td><td class="py-3 px-4 font-headings font-semibold">Atlético Madrid</td><td class="py-3 px-4 text-center font-mono">38</td><td class="py-3 px-4 text-center">18</td><td class="py-3 px-4 text-center">7</td><td class="py-3 px-4 text-center">13</td><td class="py-3 px-4 text-center font-bold font-mono">61</td></tr>
+              <tr class="text-neutral-600 hover:bg-neutral-50"><td class="py-3 px-4 text-center font-mono font-bold">5</td><td class="py-3 px-4 font-headings font-semibold">Real Betis</td><td class="py-3 px-4 text-center font-mono">38</td><td class="py-3 px-4 text-center">13</td><td class="py-3 px-4 text-center">11</td><td class="py-3 px-4 text-center">14</td><td class="py-3 px-4 text-center font-bold font-mono">50</td></tr>
+              <tr class="text-neutral-600 hover:bg-neutral-50"><td class="py-3 px-4 text-center font-mono font-bold">6</td><td class="py-3 px-4 font-headings font-semibold">Celta Vigo</td><td class="py-3 px-4 text-center font-mono">38</td><td class="py-3 px-4 text-center">12</td><td class="py-3 px-4 text-center">11</td><td class="py-3 px-4 text-center">15</td><td class="py-3 px-4 text-center font-bold font-mono">47</td></tr>
+              <tr class="text-neutral-600 hover:bg-neutral-50"><td class="py-3 px-4 text-center font-mono font-bold">7</td><td class="py-3 px-4 font-headings font-semibold">Espanyol</td><td class="py-3 px-4 text-center font-mono">38</td><td class="py-3 px-4 text-center">12</td><td class="py-3 px-4 text-center">7</td><td class="py-3 px-4 text-center">19</td><td class="py-3 px-4 text-center font-bold font-mono">43</td></tr>
+              <tr class="font-semibold text-neutral-950 bg-brand-red/5 border-l-4 border-brand-red">
+                <td class="py-3 px-4 text-center font-mono font-black text-brand-red">8*</td>
+                <td class="py-3 px-4"><div class="flex items-center gap-2"><img src="Escudo Rayo Vallecano.png" onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/en/thumb/f/f6/Rayo_Vallecano_logo.svg/200px-Rayo_Vallecano_logo.svg.png';" class="w-5 h-6 object-contain"><span class="font-headings uppercase">Rayo Vallecano</span></div></td>
+                <td class="py-3 px-4 text-center font-mono">38</td><td class="py-3 px-4 text-center">11</td><td class="py-3 px-4 text-center">12</td><td class="py-3 px-4 text-center">15</td>
+                <td class="py-3 px-4 text-center font-black font-mono text-brand-red">45</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-[10px] text-neutral-400 mt-3 flex items-center gap-1"><i class="ph ph-star text-yellow-500"></i> * Rayo Vallecano clasificado también a la Europa League 26/27 por llegar a la final de la Conference League</p>
+      </div>
+
+      <!-- ESTADÍSTICAS -->
+      <div id="subview-stats" class="sub-tab max-w-7xl mx-auto px-6 pb-20 hidden">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+          <div class="space-y-4">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-neutral-400 block border-b border-neutral-100 pb-2">GOLEADORES (LaLiga + Conference)</span>
+            <div class="flex items-center justify-between p-4 border border-neutral-100 rounded-xl bg-neutral-50 hover:bg-white hover:shadow-md transition-all"><div class="flex items-center gap-3"><span class="text-sm font-bold text-neutral-400 font-mono">1º</span><div><span class="font-headings font-bold text-sm text-neutral-950 uppercase block">Isi Palazón</span><span class="text-[9px] text-neutral-400 uppercase font-bold">Extremo · ESP</span></div></div><span class="text-sm font-black text-brand-red font-mono">11 Goles</span></div>
+            <div class="flex items-center justify-between p-4 border border-neutral-100 rounded-xl bg-neutral-50 hover:bg-white hover:shadow-md transition-all"><div class="flex items-center gap-3"><span class="text-sm font-bold text-neutral-400 font-mono">2º</span><div><span class="font-headings font-bold text-sm text-neutral-950 uppercase block">Jorge de Frutos</span><span class="text-[9px] text-neutral-400 uppercase font-bold">Extremo · ESP</span></div></div><span class="text-sm font-black text-brand-red font-mono">9 Goles</span></div>
+            <div class="flex items-center justify-between p-4 border border-neutral-100 rounded-xl bg-neutral-50 hover:bg-white hover:shadow-md transition-all"><div class="flex items-center gap-3"><span class="text-sm font-bold text-neutral-400 font-mono">3º</span><div><span class="font-headings font-bold text-sm text-neutral-950 uppercase block">Álvaro García</span><span class="text-[9px] text-neutral-400 uppercase font-bold">Extremo · ESP</span></div></div><span class="text-sm font-black text-brand-red font-mono">8 Goles</span></div>
+            <div class="flex items-center justify-between p-4 border border-neutral-100 rounded-xl bg-neutral-50 hover:bg-white hover:shadow-md transition-all"><div class="flex items-center gap-3"><span class="text-sm font-bold text-neutral-400 font-mono">4º</span><div><span class="font-headings font-bold text-sm text-neutral-950 uppercase block">Alexandre Alemão</span><span class="text-[9px] text-neutral-400 uppercase font-bold">Delantero · BRA</span></div></div><span class="text-sm font-black text-brand-red font-mono">6 Goles</span></div>
+          </div>
+          <div class="space-y-4">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-neutral-400 block border-b border-neutral-100 pb-2">ASISTENCIAS</span>
+            <div class="flex items-center justify-between p-4 border border-neutral-100 rounded-xl bg-neutral-50 hover:bg-white hover:shadow-md transition-all"><div class="flex items-center gap-3"><span class="text-sm font-bold text-neutral-400 font-mono">1º</span><div><span class="font-headings font-bold text-sm text-neutral-950 uppercase block">Isi Palazón</span><span class="text-[9px] text-neutral-400 uppercase font-bold">Extremo · ESP</span></div></div><span class="text-sm font-black font-mono">7 Asist.</span></div>
+            <div class="flex items-center justify-between p-4 border border-neutral-100 rounded-xl bg-neutral-50 hover:bg-white hover:shadow-md transition-all"><div class="flex items-center gap-3"><span class="text-sm font-bold text-neutral-400 font-mono">2º</span><div><span class="font-headings font-bold text-sm text-neutral-950 uppercase block">Andrei Ratiu</span><span class="text-[9px] text-neutral-400 uppercase font-bold">Lateral · ROU</span></div></div><span class="text-sm font-black font-mono">5 Asist.</span></div>
+            <div class="flex items-center justify-between p-4 border border-neutral-100 rounded-xl bg-neutral-50 hover:bg-white hover:shadow-md transition-all"><div class="flex items-center gap-3"><span class="text-sm font-bold text-neutral-400 font-mono">3º</span><div><span class="font-headings font-bold text-sm text-neutral-950 uppercase block">Jorge de Frutos</span><span class="text-[9px] text-neutral-400 uppercase font-bold">Extremo · ESP</span></div></div><span class="text-sm font-black font-mono">4 Asist.</span></div>
+            <div class="mt-6 bg-neutral-950 rounded-2xl p-5 text-white">
+              <span class="text-[9px] font-bold uppercase tracking-widest text-neutral-400 block mb-3">HITO HISTÓRICO 25/26</span>
+              <p class="font-headings font-black text-lg uppercase leading-tight">Primera final europea del Rayo Vallecano</p>
+              <p class="text-xs text-neutral-400 mt-2">UEFA Conference League · Final · Leipzig, Alemania · 27 Mayo 2026</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CLUB ===== -->
+    <section id="view-club" class="view-tab animate-fade-in hidden">
+      <div class="bg-neutral-50 border-b border-neutral-100 py-12">
+        <div class="max-w-7xl mx-auto px-6">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-red block mb-1">Vallekas en el corazón</span>
+          <h2 class="font-headings text-4xl sm:text-5xl font-black tracking-tighter uppercase text-neutral-950">El Club</h2>
+          <p class="text-sm text-neutral-600 mt-2 max-w-xl">Desde la cantera local hasta la final de la Conference League. Cien años de historia, orgullo obrero y franja roja indestructible.</p>
+        </div>
+      </div>
+      <div class="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <!-- Carné + info -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="rounded-2xl p-8 text-white relative overflow-hidden shadow-2xl h-56 flex flex-col justify-between" style="background:linear-gradient(135deg,#C8102E 0%,#7A0A1E 100%)">
+            <div class="absolute inset-0 opacity-10" style="background-image:repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 0,transparent 50%);background-size:20px 20px"></div>
+            <div class="relative z-10 flex justify-between items-start">
+              <span class="text-[10px] font-bold tracking-[0.25em] uppercase bg-white text-brand-red px-3 py-1 rounded">SOCIO RAYISTA</span>
+              <img src="Escudo Rayo Vallecano.png" onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/en/thumb/f/f6/Rayo_Vallecano_logo.svg/200px-Rayo_Vallecano_logo.svg.png';" alt="Escudo" class="h-10 object-contain">
+            </div>
+            <div class="relative z-10">
+              <span class="text-[9px] text-white/75 block tracking-widest uppercase">Nombre del Aficionado</span>
+              <span class="font-headings font-black text-xl text-white block uppercase leading-none">Vallecas De Corazón</span>
+              <span class="text-[10px] text-white/60 block mt-2 tracking-widest font-mono font-bold">ID: #1924-2026</span>
+            </div>
+          </div>
+          <div class="p-4 bg-neutral-50 rounded-xl border border-neutral-100 flex items-center gap-3">
+            <i class="ph-bold ph-seal-check text-2xl text-brand-red flex-shrink-0"></i>
+            <span class="text-xs font-semibold text-neutral-700">Más de <strong class="text-neutral-950">14.000 socios</strong> respaldan al Rayo Vallecano temporada tras temporada desde el corazón de Vallekas.</span>
+          </div>
+          <!-- Datos clave -->
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-neutral-950 text-white rounded-2xl p-5 flex flex-col gap-1">
+              <span class="font-headings font-black text-3xl">1924</span>
+              <span class="text-[10px] text-neutral-400 uppercase tracking-wider font-bold">Año de fundación</span>
+            </div>
+            <div class="bg-brand-red text-white rounded-2xl p-5 flex flex-col gap-1">
+              <span class="font-headings font-black text-3xl">14.708</span>
+              <span class="text-[10px] text-white/70 uppercase tracking-wider font-bold">Aforo Estadio</span>
+            </div>
+            <div class="border border-neutral-100 rounded-2xl p-5 flex flex-col gap-1">
+              <span class="font-headings font-black text-3xl text-neutral-950">7×</span>
+              <span class="text-[10px] text-neutral-400 uppercase tracking-wider font-bold">Temporadas en 1ª División</span>
+            </div>
+            <div class="border border-yellow-200 bg-yellow-50 rounded-2xl p-5 flex flex-col gap-1">
+              <span class="font-headings font-black text-3xl text-yellow-700">1ª</span>
+              <span class="text-[10px] text-yellow-600 uppercase tracking-wider font-bold">Final Europea</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Historia + Estadio -->
+        <div class="lg:col-span-7 space-y-8">
+          <div>
+            <h3 class="font-headings text-2xl font-black uppercase text-neutral-950 mb-6">Historia del Club</h3>
+            <div class="space-y-4">
+              <div class="flex gap-4 items-start">
+                <div class="flex-shrink-0 w-16 text-center"><span class="font-mono font-black text-brand-red text-sm">1924</span></div>
+                <div class="border-l-2 border-neutral-100 pl-4 pb-4">
+                  <h4 class="font-headings font-bold text-sm text-neutral-950 uppercase">Fundación</h4>
+                  <p class="text-xs text-neutral-500 mt-1">Nace en el barrio obrero de Vallecas, Madrid, como símbolo de la clase trabajadora del sur de la capital.</p>
+                </div>
+              </div>
+              <div class="flex gap-4 items-start">
+                <div class="flex-shrink-0 w-16 text-center"><span class="font-mono font-black text-brand-red text-sm">1977</span></div>
+                <div class="border-l-2 border-neutral-100 pl-4 pb-4">
+                  <h4 class="font-headings font-bold text-sm text-neutral-950 uppercase">Primera División</h4>
+                  <p class="text-xs text-neutral-500 mt-1">El Rayo asciende por primera vez a la élite del fútbol español, comenzando una historia de lucha y supervivencia.</p>
+                </div>
+              </div>
+              <div class="flex gap-4 items-start">
+                <div class="flex-shrink-0 w-16 text-center"><span class="font-mono font-black text-brand-red text-sm">2003</span></div>
+                <div class="border-l-2 border-neutral-100 pl-4 pb-4">
+                  <h4 class="font-headings font-bold text-sm text-neutral-950 uppercase">Copa UEFA</h4>
+                  <p class="text-xs text-neutral-500 mt-1">Primera participación europea del club en la Copa de la UEFA 2002/03, marcando un precedente histórico.</p>
+                </div>
+              </div>
+              <div class="flex gap-4 items-start">
+                <div class="flex-shrink-0 w-16 text-center"><span class="font-mono font-black text-brand-red text-sm">2024</span></div>
+                <div class="border-l-2 border-neutral-100 pl-4 pb-4">
+                  <h4 class="font-headings font-bold text-sm text-neutral-950 uppercase">Centenario</h4>
+                  <p class="text-xs text-neutral-500 mt-1">El Rayo celebra su centenario con el proyecto más ambicioso de su historia bajo la dirección técnica de Íñigo Pérez.</p>
+                </div>
+              </div>
+              <div class="flex gap-4 items-start">
+                <div class="flex-shrink-0 w-16 text-center"><span class="font-mono font-black text-yellow-500 text-sm">2026</span></div>
+                <div class="border-l-2 border-yellow-300 pl-4">
+                  <h4 class="font-headings font-bold text-sm text-neutral-950 uppercase flex items-center gap-2">Final Conference League <span class="text-yellow-500">🏆</span></h4>
+                  <p class="text-xs text-neutral-500 mt-1">El hito más grande de la historia: el Rayo llega a la final de la UEFA Conference League en Leipzig ante Crystal Palace.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Estadio -->
+          <div class="rounded-2xl overflow-hidden border border-neutral-100 shadow-sm">
+            <div class="h-40 relative flex items-end" style="background:linear-gradient(135deg,#1a1a2e,#2d1b69,#C8102E)">
+              <div class="absolute inset-0 flex items-center justify-center opacity-10"><i class="ph-bold ph-buildings text-[120px] text-white"></i></div>
+              <div class="relative z-10 p-6">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-white/60">Estadio</span>
+                <h4 class="font-headings font-black text-2xl text-white uppercase leading-none">Estadio de Vallecas</h4>
+              </div>
+            </div>
+            <div class="p-6 grid grid-cols-3 gap-4">
+              <div class="text-center"><span class="font-headings font-black text-xl text-neutral-950 block">14.708</span><span class="text-[10px] text-neutral-400 uppercase tracking-wider">Aforo</span></div>
+              <div class="text-center"><span class="font-headings font-black text-xl text-neutral-950 block">1976</span><span class="text-[10px] text-neutral-400 uppercase tracking-wider">Inauguración</span></div>
+              <div class="text-center"><span class="font-headings font-black text-xl text-neutral-950 block">Madrid</span><span class="text-[10px] text-neutral-400 uppercase tracking-wider">Ciudad</span></div>
+            </div>
+          </div>
+
+          <!-- Directiva -->
+          <div>
+            <h3 class="font-headings text-lg font-black uppercase text-neutral-950 mb-4">Directiva 2025/26</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="flex items-center gap-3 p-4 border border-neutral-100 rounded-xl bg-neutral-50">
+                <div class="w-9 h-9 rounded-full bg-brand-red/10 flex items-center justify-center flex-shrink-0"><i class="ph-bold ph-crown text-brand-red text-sm"></i></div>
+                <div><span class="font-headings font-bold text-sm text-neutral-950 uppercase block">Raúl Martín Presa</span><span class="text-[10px] text-neutral-400 uppercase font-bold">Presidente</span></div>
+              </div>
+              <div class="flex items-center gap-3 p-4 border border-neutral-100 rounded-xl bg-neutral-50">
+                <div class="w-9 h-9 rounded-full bg-neutral-200 flex items-center justify-center flex-shrink-0"><i class="ph-bold ph-briefcase text-neutral-600 text-sm"></i></div>
+                <div><span class="font-headings font-bold text-sm text-neutral-950 uppercase block">Íñigo Pérez</span><span class="text-[10px] text-neutral-400 uppercase font-bold">Director Técnico / Entrenador</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TIENDA ===== -->
+    <section id="view-tienda" class="view-tab animate-fade-in hidden">
+      <div class="bg-neutral-950 py-12">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-red block mb-1">Colección Oficial 2025/26</span>
+            <h2 class="font-headings text-4xl sm:text-5xl font-black tracking-tighter uppercase text-white">Tienda Oficial</h2>
+            <p class="text-sm text-neutral-400 mt-2">Equipaciones, accesorios y ediciones especiales de la temporada histórica.</p>
+          </div>
+          <div class="flex items-center gap-2 bg-yellow-400/10 border border-yellow-400/20 px-4 py-3 rounded-xl">
+            <span class="text-2xl">🏆</span>
+            <div><span class="text-[10px] font-bold text-yellow-400 uppercase tracking-wider block">Edición Limitada</span><span class="text-xs text-yellow-300 font-semibold">Finalistas Conference League</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-6 py-12">
+        <!-- Categorías -->
+        <div class="flex gap-3 overflow-x-auto hide-scrollbar mb-10">
+          <button onclick="filterTienda('todo',this)" class="tienda-filter bg-neutral-950 text-white px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider whitespace-nowrap">Todo</button>
+          <button onclick="filterTienda('equipacion',this)" class="tienda-filter bg-neutral-50 text-neutral-500 px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap border border-neutral-200">Equipación</button>
+          <button onclick="filterTienda('accesorios',this)" class="tienda-filter bg-neutral-50 text-neutral-500 px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap border border-neutral-200">Accesorios</button>
+          <button onclick="filterTienda('especial',this)" class="tienda-filter bg-neutral-50 text-neutral-500 px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap border border-neutral-200">Ed. Especial</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="tienda-grid">
+          <!-- Camiseta Local -->
+          <div class="tienda-item group cursor-pointer" data-cat="equipacion">
+            <div class="rounded-2xl overflow-hidden border border-neutral-100 hover:border-neutral-200 hover:shadow-xl transition-all duration-300">
+              <div class="h-56 relative flex items-center justify-center" style="background:linear-gradient(135deg,#fff5f5,#fce7e7)">
+                <div class="text-center">
+                  <div class="w-24 h-28 mx-auto relative">
+                    <div class="absolute inset-0 rounded-t-[60%] rounded-b-2xl" style="background:linear-gradient(180deg,#C8102E 0%,#C8102E 45%,#fff 45%,#fff 55%,#C8102E 55%)"></div>
+                  </div>
+                </div>
+                <div class="absolute top-3 left-3"><span class="bg-brand-red text-white text-[9px] font-bold uppercase px-2 py-0.5 rounded">LOCAL</span></div>
+              </div>
+              <div class="p-4">
+                <span class="text-[10px] text-neutral-400 uppercase font-bold tracking-wider">Equipación · 25/26</span>
+                <h3 class="font-headings font-black text-sm text-neutral-950 uppercase mt-1">Camiseta 1ª Equipación</h3>
+                <p class="text-xs text-neutral-500 mt-1">La icónica franja roja. Diseño oficial LaLiga 2025/26.</p>
+                <div class="flex items-center justify-between mt-4">
+                  <span class="font-headings font-black text-lg text-neutral-950">85 €</span>
+                  <button class="bg-brand-red hover:bg-brand-redHover text-white px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all">Comprar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Camiseta Visitante -->
+          <div class="tienda-item group cursor-pointer" data-cat="equipacion">
+            <div class="rounded-2xl overflow-hidden border border-neutral-100 hover:border-neutral-200 hover:shadow-xl transition-all duration-300">
+              <div class="h-56 relative flex items-center justify-center" style="background:linear-gradient(135deg,#f0f4ff,#e0e8ff)">
+                <div class="text-center">
+                  <div class="w-24 h-28 mx-auto relative">
+                    <div class="absolute inset-0 rounded-t-[60%] rounded-b-2xl bg-neutral-800"></div>
+                  </div>
+                </div>
+                <div class="absolute top-3 left-3"><span class="bg-neutral-800 text-white text-[9px] font-bold uppercase px-2 py-0.5 rounded">VISITANTE</span></div>
+              </div>
+              <div class="p-4">
+                <span class="text-[10px] text-neutral-400 uppercase font-bold tracking-wider">Equipación · 25/26</span>
+                <h3 class="font-headings font-black text-sm text-neutral-950 uppercase mt-1">Camiseta 2ª Equipación</h3>
+                <p class="text-xs text-neutral-500 mt-1">Edición oscura para los desplazamientos europeos y de liga.</p>
+                <div class="flex items-center justify-between mt-4">
+                  <span class="font-headings font-black text-lg text-neutral-950">85 €</span>
+                  <button class="bg-brand-red hover:bg-brand-redHover text-white px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all">Comprar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Camiseta Conference -->
+          <div class="tienda-item group cursor-pointer" data-cat="especial">
+            <div class="rounded-2xl overflow-hidden border border-yellow-200 hover:shadow-xl transition-all duration-300">
+              <div class="h-56 relative flex items-center justify-center" style="background:linear-gradient(135deg,#fefce8,#fef3c7)">
+                <div class="text-center">
+                  <div class="w-24 h-28 mx-auto relative">
+                    <div class="absolute inset-0 rounded-t-[60%] rounded-b-2xl" style="background:linear-gradient(180deg,#C8102E,#8B0000)"></div>
+                    <div class="absolute bottom-2 left-1/2 -translate-x-1/2 text-white text-[8px] font-black uppercase tracking-wider">Final 26</div>
+                  </div>
+                </div>
+                <div class="absolute top-3 left-3"><span class="bg-yellow-400 text-neutral-950 text-[9px] font-bold uppercase px-2 py-0.5 rounded">ED. LIMITADA 🏆</span></div>
+              </div>
+              <div class="p-4">
+                <span class="text-[10px] text-yellow-600 uppercase font-bold tracking-wider">Edición Especial</span>
+                <h3 class="font-headings font-black text-sm text-neutral-950 uppercase mt-1">Camiseta Final Conference League</h3>
+                <p class="text-xs text-neutral-500 mt-1">Conmemora la primera final europea del Rayo. Numerada y certificada.</p>
+                <div class="flex items-center justify-between mt-4">
+                  <span class="font-headings font-black text-lg text-neutral-950">110 €</span>
+                  <button class="bg-yellow-400 hover:bg-yellow-500 text-neutral-950 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all">Comprar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bufanda -->
+          <div class="tienda-item group cursor-pointer" data-cat="accesorios">
+            <div class="rounded-2xl overflow-hidden border border-neutral-100 hover:border-neutral-200 hover:shadow-xl transition-all duration-300">
+              <div class="h-56 relative flex items-center justify-center" style="background:linear-gradient(135deg,#fff,#f9f9f9)">
+                <div class="flex flex-col items-center gap-2">
+                  <div class="w-32 h-8 rounded-full" style="background:repeating-linear-gradient(90deg,#C8102E 0,#C8102E 20px,#fff 20px,#fff 40px)"></div>
+                  <span class="text-[10px] font-bold text-brand-red uppercase tracking-widest">RAYO VALLECANO</span>
+                </div>
+                <div class="absolute top-3 left-3"><span class="bg-neutral-200 text-neutral-700 text-[9px] font-bold uppercase px-2 py-0.5 rounded">ACCESORIO</span></div>
+              </div>
+              <div class="p-4">
+                <span class="text-[10px] text-neutral-400 uppercase font-bold tracking-wider">Accesorios</span>
+                <h3 class="font-headings font-black text-sm text-neutral-950 uppercase mt-1">Bufanda Oficial Rayista</h3>
+                <p class="text-xs text-neutral-500 mt-1">La bufanda oficial con los colores del club para animar desde la grada.</p>
+                <div class="flex items-center justify-between mt-4">
+                  <span class="font-headings font-black text-lg text-neutral-950">22 €</span>
+                  <button class="bg-brand-red hover:bg-brand-redHover text-white px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all">Comprar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gorra -->
+          <div class="tienda-item group cursor-pointer" data-cat="accesorios">
+            <div class="rounded-2xl overflow-hidden border border-neutral-100 hover:border-neutral-200 hover:shadow-xl transition-all duration-300">
+              <div class="h-56 relative flex items-center justify-center bg-neutral-50">
+                <i class="ph-bold ph-baseball-cap text-[80px] text-brand-red opacity-30"></i>
+                <div class="absolute top-3 left-3"><span class="bg-neutral-200 text-neutral-700 text-[9px] font-bold uppercase px-2 py-0.5 rounded">ACCESORIO</span></div>
+              </div>
+              <div class="p-4">
+                <span class="text-[10px] text-neutral-400 uppercase font-bold tracking-wider">Accesorios</span>
+                <h3 class="font-headings font-black text-sm text-neutral-950 uppercase mt-1">Gorra Snapback Rayo</h3>
+                <p class="text-xs text-neutral-500 mt-1">Gorra oficial con el escudo bordado del Rayo Vallecano.</p>
+                <div class="flex items-center justify-between mt-4">
+                  <span class="font-headings font-black text-lg text-neutral-950">28 €</span>
+                  <button class="bg-brand-red hover:bg-brand-redHover text-white px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all">Comprar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pack Conference -->
+          <div class="tienda-item group cursor-pointer" data-cat="especial">
+            <div class="rounded-2xl overflow-hidden border border-yellow-200 hover:shadow-xl transition-all duration-300">
+              <div class="h-56 relative flex items-center justify-center" style="background:linear-gradient(135deg,#1a1a2e,#0f3460)">
+                <div class="text-center text-white">
+                  <i class="ph-bold ph-trophy text-[60px] text-yellow-400"></i>
+                  <div class="text-xs font-bold uppercase tracking-widest text-yellow-300 mt-2">Pack Finalista</div>
+                </div>
+                <div class="absolute top-3 left-3"><span class="bg-yellow-400 text-neutral-950 text-[9px] font-bold uppercase px-2 py-0.5 rounded">ED. LIMITADA</span></div>
+              </div>
+              <div class="p-4">
+                <span class="text-[10px] text-yellow-600 uppercase font-bold tracking-wider">Edición Especial</span>
+                <h3 class="font-headings font-black text-sm text-neutral-950 uppercase mt-1">Pack Finalista Conference 2026</h3>
+                <p class="text-xs text-neutral-500 mt-1">Camiseta + bufanda + póster conmemorativo firmado. Edición numerada de 500 unidades.</p>
+                <div class="flex items-center justify-between mt-4">
+                  <span class="font-headings font-black text-lg text-neutral-950">149 €</span>
+                  <button class="bg-yellow-400 hover:bg-yellow-500 text-neutral-950 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all">Comprar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chándal -->
+          <div class="tienda-item group cursor-pointer" data-cat="equipacion">
+            <div class="rounded-2xl overflow-hidden border border-neutral-100 hover:border-neutral-200 hover:shadow-xl transition-all duration-300">
+              <div class="h-56 relative flex items-center justify-center bg-neutral-50">
+                <i class="ph-bold ph-person-simple-run text-[80px] text-brand-red opacity-20"></i>
+                <div class="absolute top-3 left-3"><span class="bg-brand-red text-white text-[9px] font-bold uppercase px-2 py-0.5 rounded">TRAINING</span></div>
+              </div>
+              <div class="p-4">
+                <span class="text-[10px] text-neutral-400 uppercase font-bold tracking-wider">Equipación</span>
+                <h3 class="font-headings font-black text-sm text-neutral-950 uppercase mt-1">Chándal Oficial Entrenamiento</h3>
+                <p class="text-xs text-neutral-500 mt-1">El mismo equipamiento que usa el equipo en los entrenamientos diarios.</p>
+                <div class="flex items-center justify-between mt-4">
+                  <span class="font-headings font-black text-lg text-neutral-950">95 €</span>
+                  <button class="bg-brand-red hover:bg-brand-redHover text-white px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all">Comprar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Réplica Trofeo -->
+          <div class="tienda-item group cursor-pointer" data-cat="especial">
+            <div class="rounded-2xl overflow-hidden border border-yellow-200 hover:shadow-xl transition-all duration-300">
+              <div class="h-56 relative flex items-center justify-center" style="background:linear-gradient(135deg,#fefce8,#fde68a)">
+                <i class="ph-bold ph-trophy text-[80px] text-yellow-500 opacity-60"></i>
+                <div class="absolute top-3 left-3"><span class="bg-yellow-400 text-neutral-950 text-[9px] font-bold uppercase px-2 py-0.5 rounded">ED. LIMITADA</span></div>
+              </div>
+              <div class="p-4">
+                <span class="text-[10px] text-yellow-600 uppercase font-bold tracking-wider">Edición Especial</span>
+                <h3 class="font-headings font-black text-sm text-neutral-950 uppercase mt-1">Réplica Trofeo Conference</h3>
+                <p class="text-xs text-neutral-500 mt-1">Réplica oficial del trofeo de la UEFA Conference League. 30 cm. Metal y resina.</p>
+                <div class="flex items-center justify-between mt-4">
+                  <span class="font-headings font-black text-lg text-neutral-950">65 €</span>
+                  <button class="bg-yellow-400 hover:bg-yellow-500 text-neutral-950 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all">Comprar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Banner envío -->
+        <div class="mt-10 bg-neutral-50 border border-neutral-100 rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-6 justify-between">
+          <div class="flex items-center gap-4">
+            <i class="ph-bold ph-package text-3xl text-brand-red"></i>
+            <div><span class="font-headings font-black text-sm text-neutral-950 uppercase block">Envío gratuito en pedidos +50€</span><span class="text-xs text-neutral-500">Entrega en 2–4 días hábiles a toda España</span></div>
+          </div>
+          <div class="flex items-center gap-4">
+            <i class="ph-bold ph-arrow-counter-clockwise text-3xl text-brand-red"></i>
+            <div><span class="font-headings font-black text-sm text-neutral-950 uppercase block">Devoluciones gratis 30 días</span><span class="text-xs text-neutral-500">Sin preguntas, sin coste adicional</span></div>
+          </div>
+          <div class="flex items-center gap-4">
+            <i class="ph-bold ph-lock-key text-3xl text-brand-red"></i>
+            <div><span class="font-headings font-black text-sm text-neutral-950 uppercase block">Pago 100% seguro</span><span class="text-xs text-neutral-500">Visa, Mastercard, PayPal y Bizum</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AFICIÓN ===== -->
+    <section id="view-aficion" class="view-tab animate-fade-in hidden">
+      <div class="relative bg-neutral-950 py-16 overflow-hidden">
+        <div class="absolute inset-0 opacity-5" style="background-image:repeating-linear-gradient(45deg,#C8102E 0,#C8102E 2px,transparent 0,transparent 50%);background-size:30px 30px"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+          <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-brand-red block mb-2">Vallekas · Madrid · España · Europa</span>
+          <h2 class="font-headings text-4xl sm:text-5xl font-black tracking-tighter uppercase text-white">La Afición</h2>
+          <p class="text-sm text-neutral-400 mt-3 max-w-xl">La hinchada más obrera, más fiel y más apasionada del fútbol español. Vallekas no es un barrio, es una forma de entender la vida.</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-6 py-16 space-y-16">
+
+        <!-- Stats afición -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div class="text-center p-6 border border-neutral-100 rounded-2xl hover:shadow-md transition-all">
+            <span class="font-headings font-black text-4xl text-brand-red block">14.000+</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-neutral-400 mt-1 block">Socios Rayistas</span>
+          </div>
+          <div class="text-center p-6 border border-neutral-100 rounded-2xl hover:shadow-md transition-all">
+            <span class="font-headings font-black text-4xl text-brand-red block">100+</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-neutral-400 mt-1 block">Peñas en España</span>
+          </div>
+          <div class="text-center p-6 border border-neutral-100 rounded-2xl hover:shadow-md transition-all">
+            <span class="font-headings font-black text-4xl text-brand-red block">8.000+</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-neutral-400 mt-1 block">Rayistas en Leipzig</span>
+          </div>
+          <div class="text-center p-6 border border-yellow-100 rounded-2xl bg-yellow-50 hover:shadow-md transition-all">
+            <span class="font-headings font-black text-4xl text-yellow-600 block">1ª</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-yellow-500 mt-1 block">Final Europea</span>
+          </div>
+        </div>
+
+        <!-- Vallekas alma -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-red block mb-3">El alma del club</span>
+            <h3 class="font-headings text-3xl font-black uppercase text-neutral-950 leading-tight">Vallekas no es un barrio. Es una actitud.</h3>
+            <p class="text-sm text-neutral-600 mt-4 leading-relaxed">Situado en el sureste de Madrid, Vallecas es un símbolo de la cultura obrera y la resistencia popular. El Rayo Vallecano no es solo un club de fútbol: es la expresión deportiva de un barrio que siempre ha luchado contra las adversidades con orgullo y dignidad.</p>
+            <p class="text-sm text-neutral-600 mt-3 leading-relaxed">La franja roja que cruza la camiseta blanca es mucho más que un diseño: representa el espíritu trabajador, la comunidad, la solidaridad. Cuando el Rayo juega, Vallekas late.</p>
+            <div class="mt-6 flex gap-3 flex-wrap">
+              <span class="bg-brand-red/10 text-brand-red px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">#VallekasDePrimera</span>
+              <span class="bg-neutral-100 text-neutral-600 px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">#LaFranjaVive</span>
+              <span class="bg-yellow-100 text-yellow-700 px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">#ConferenceLeague</span>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <div class="p-5 bg-neutral-950 rounded-2xl text-white">
+              <i class="ph-bold ph-quotes text-brand-red text-2xl mb-3 block"></i>
+              <p class="text-sm leading-relaxed italic text-neutral-200">"Ser del Rayo es llevar a Vallekas en el corazón dondequiera que vayas. En Leipzig, en Madrid, en cualquier rincón del mundo: la franja nunca se rinde."</p>
+              <span class="text-[10px] text-neutral-400 font-bold uppercase tracking-wider mt-3 block">— Aficionado Rayista · Leipzig 2026</span>
+            </div>
+            <div class="p-5 border border-brand-red/20 bg-brand-red/5 rounded-2xl">
+              <i class="ph-bold ph-quotes text-brand-red text-2xl mb-3 block"></i>
+              <p class="text-sm leading-relaxed italic text-neutral-700">"Este club tiene algo especial. La gente de Vallekas vive el fútbol de una manera que no he visto en otro sitio. Son únicos."</p>
+              <span class="text-[10px] text-neutral-400 font-bold uppercase tracking-wider mt-3 block">— Íñigo Pérez · Entrenador</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Peñas -->
+        <div>
+          <div class="flex items-center justify-between mb-6 border-b border-neutral-100 pb-4">
+            <h3 class="font-headings text-xl font-black uppercase text-neutral-950">Peñas Oficiales Destacadas</h3>
+            <span class="text-xs text-neutral-400 font-medium">+100 peñas en toda España</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            <div class="p-5 border border-neutral-100 rounded-2xl bg-neutral-50 hover:shadow-md hover:border-neutral-200 transition-all">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-9 h-9 bg-brand-red rounded-xl flex items-center justify-center flex-shrink-0"><i class="ph-bold ph-flag text-white text-sm"></i></div>
+                <span class="font-headings font-black text-sm text-neutral-950 uppercase">Peña La Plataforma</span>
+              </div>
+              <p class="text-xs text-neutral-500">La peña más activa del estadio, ocupando la zona más animada del Estadio de Vallecas.</p>
+              <span class="text-[9px] text-brand-red font-bold uppercase tracking-wider mt-3 block">Vallekas · Madrid</span>
+            </div>
+            <div class="p-5 border border-neutral-100 rounded-2xl bg-neutral-50 hover:shadow-md hover:border-neutral-200 transition-all">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-9 h-9 bg-brand-red rounded-xl flex items-center justify-center flex-shrink-0"><i class="ph-bold ph-flag text-white text-sm"></i></div>
+                <span class="font-headings font-black text-sm text-neutral-950 uppercase">Bukaneros</span>
+              </div>
+              <p class="text-xs text-neutral-500">Grupo ultra histórico del Rayo, referente del apoyo incondicional y del espíritu rebelde de Vallekas.</p>
+              <span class="text-[9px] text-brand-red font-bold uppercase tracking-wider mt-3 block">Vallekas · Madrid</span>
+            </div>
+            <div class="p-5 border border-neutral-100 rounded-2xl bg-neutral-50 hover:shadow-md hover:border-neutral-200 transition-all">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-9 h-9 bg-brand-red rounded-xl flex items-center justify-center flex-shrink-0"><i class="ph-bold ph-flag text-white text-sm"></i></div>
+                <span class="font-headings font-black text-sm text-neutral-950 uppercase">Peña Rayistas de Leipzig</span>
+              </div>
+              <p class="text-xs text-neutral-500">Fundada en 2026 tras la final de la Conference League por los 8.000 rayistas que viajaron a Alemania.</p>
+              <span class="text-[9px] text-yellow-600 font-bold uppercase tracking-wider mt-3 block">Leipzig · Alemania 🏆</span>
+            </div>
+            <div class="p-5 border border-neutral-100 rounded-2xl bg-neutral-50 hover:shadow-md hover:border-neutral-200 transition-all">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-9 h-9 bg-brand-red rounded-xl flex items-center justify-center flex-shrink-0"><i class="ph-bold ph-flag text-white text-sm"></i></div>
+                <span class="font-headings font-black text-sm text-neutral-950 uppercase">Peña Sur de Vallecas</span>
+              </div>
+              <p class="text-xs text-neutral-500">Veteranos rayistas del barrio de toda la vida, guardianes de la identidad y tradición del club.</p>
+              <span class="text-[9px] text-brand-red font-bold uppercase tracking-wider mt-3 block">Vallecas Sur · Madrid</span>
+            </div>
+            <div class="p-5 border border-neutral-100 rounded-2xl bg-neutral-50 hover:shadow-md hover:border-neutral-200 transition-all">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-9 h-9 bg-brand-red rounded-xl flex items-center justify-center flex-shrink-0"><i class="ph-bold ph-flag text-white text-sm"></i></div>
+                <span class="font-headings font-black text-sm text-neutral-950 uppercase">Peña Franja Joven</span>
+              </div>
+              <p class="text-xs text-neutral-500">La nueva generación rayista. Jóvenes aficionados que llevan la pasión de Vallekas al futuro.</p>
+              <span class="text-[9px] text-brand-red font-bold uppercase tracking-wider mt-3 block">Madrid</span>
+            </div>
+            <div class="p-5 border border-yellow-100 rounded-2xl bg-yellow-50 hover:shadow-md transition-all">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-9 h-9 bg-yellow-400 rounded-xl flex items-center justify-center flex-shrink-0"><i class="ph-bold ph-plus text-neutral-950 text-sm"></i></div>
+                <span class="font-headings font-black text-sm text-neutral-950 uppercase">¿Tienes una Peña?</span>
+              </div>
+              <p class="text-xs text-neutral-500">Regístrala en la base de datos oficial del Rayo Vallecano y únete a la familia rayista.</p>
+              <button class="mt-3 bg-brand-red text-white px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider hover:bg-brand-redHover transition-all">Registrar Peña</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Redes Sociales -->
+        <div class="bg-neutral-950 rounded-3xl p-8 md:p-10">
+          <div class="text-center mb-8">
+            <h3 class="font-headings text-2xl font-black uppercase text-white">Síguenos en Redes</h3>
+            <p class="text-sm text-neutral-400 mt-2">Toda la actualidad del Rayo en tiempo real</p>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <a href="#" class="flex flex-col items-center gap-3 p-5 bg-white/5 hover:bg-white/10 rounded-2xl border border-white/10 transition-all group">
+              <i class="ph-bold ph-twitter-logo text-3xl text-sky-400"></i>
+              <div class="text-center"><span class="font-headings font-bold text-white text-sm block">Twitter / X</span><span class="text-[10px] text-neutral-400">@RayoVallecano</span></div>
+            </a>
+            <a href="#" class="flex flex-col items-center gap-3 p-5 bg-white/5 hover:bg-white/10 rounded-2xl border border-white/10 transition-all group">
+              <i class="ph-bold ph-instagram-logo text-3xl text-pink-400"></i>
+              <div class="text-center"><span class="font-headings font-bold text-white text-sm block">Instagram</span><span class="text-[10px] text-neutral-400">@rayovallecano</span></div>
+            </a>
+            <a href="#" class="flex flex-col items-center gap-3 p-5 bg-white/5 hover:bg-white/10 rounded-2xl border border-white/10 transition-all group">
+              <i class="ph-bold ph-facebook-logo text-3xl text-blue-400"></i>
+              <div class="text-center"><span class="font-headings font-bold text-white text-sm block">Facebook</span><span class="text-[10px] text-neutral-400">Rayo Vallecano Oficial</span></div>
+            </a>
+            <a href="#" class="flex flex-col items-center gap-3 p-5 bg-white/5 hover:bg-white/10 rounded-2xl border border-white/10 transition-all group">
+              <i class="ph-bold ph-youtube-logo text-3xl text-red-400"></i>
+              <div class="text-center"><span class="font-headings font-bold text-white text-sm block">YouTube</span><span class="text-[10px] text-neutral-400">Rayo Vallecano TV</span></div>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-neutral-950 text-white pt-16 pb-8 mt-auto">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        <!-- Brand -->
+        <div class="md:col-span-1">
+          <div class="flex items-center gap-3 mb-4">
+            <img src="Escudo Rayo Vallecano.png" onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/en/thumb/f/f6/Rayo_Vallecano_logo.svg/200px-Rayo_Vallecano_logo.svg.png';" alt="Escudo" class="h-12 object-contain">
+            <div>
+              <span class="font-headings font-black text-lg tracking-tighter block leading-none">RAYO VALLECANO</span>
+              <span class="text-[9px] font-bold tracking-[0.2em] text-neutral-400 uppercase">de Madrid, S.A.D.</span>
+            </div>
+          </div>
+          <p class="text-xs text-neutral-400 leading-relaxed">El orgullo de Vallekas. Desde 1924 luchando con la franja roja en el corazón.</p>
+          <div class="flex gap-3 mt-4">
+            <a href="#" class="w-8 h-8 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-all"><i class="ph-bold ph-twitter-logo text-sm"></i></a>
+            <a href="#" class="w-8 h-8 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-all"><i class="ph-bold ph-instagram-logo text-sm"></i></a>
+            <a href="#" class="w-8 h-8 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-all"><i class="ph-bold ph-youtube-logo text-sm"></i></a>
+          </div>
+        </div>
+        <!-- Club -->
+        <div>
+          <h4 class="font-headings font-bold text-xs uppercase tracking-[0.2em] text-neutral-400 mb-4">Club</h4>
+          <ul class="space-y-2 text-xs text-neutral-300">
+            <li><button onclick="switchMainTab('club')" class="hover:text-white transition-colors">Historia</button></li>
+            <li><button onclick="switchMainTab('club')" class="hover:text-white transition-colors">Estadio de Vallecas</button></li>
+            <li><button onclick="switchMainTab('club')" class="hover:text-white transition-colors">Directiva</button></li>
+            <li><a href="#" class="hover:text-white transition-colors">Fundación Rayo Vallecano</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Área Abonados</a></li>
+          </ul>
+        </div>
+        <!-- Equipo -->
+        <div>
+          <h4 class="font-headings font-bold text-xs uppercase tracking-[0.2em] text-neutral-400 mb-4">Equipo</h4>
+          <ul class="space-y-2 text-xs text-neutral-300">
+            <li><button onclick="switchMainTab('equipo')" class="hover:text-white transition-colors">Plantilla 25/26</button></li>
+            <li><button onclick="switchMainTab('equipo');switchSubFilter('calendario')" class="hover:text-white transition-colors">Calendario</button></li>
+            <li><button onclick="switchMainTab('equipo');switchSubFilter('clasificacion')" class="hover:text-white transition-colors">Clasificación LaLiga</button></li>
+            <li><button onclick="switchMainTab('equipo');switchSubFilter('stats')" class="hover:text-white transition-colors">Estadísticas</button></li>
+            <li><a href="#" class="hover:text-white transition-colors">Cantera</a></li>
+          </ul>
+        </div>
+        <!-- Contacto -->
+        <div>
+          <h4 class="font-headings font-bold text-xs uppercase tracking-[0.2em] text-neutral-400 mb-4">Contacto</h4>
+          <ul class="space-y-3 text-xs text-neutral-300">
+            <li class="flex items-start gap-2"><i class="ph ph-map-pin text-brand-red mt-0.5 flex-shrink-0"></i><span>Estadio de Vallecas, Calle del Payaso Fofó s/n, 28018 Madrid</span></li>
+            <li class="flex items-center gap-2"><i class="ph ph-phone text-brand-red flex-shrink-0"></i><a href="tel:+34914781884" class="hover:text-white transition-colors">+34 914 781 884</a></li>
+            <li class="flex items-center gap-2"><i class="ph ph-envelope text-brand-red flex-shrink-0"></i><a href="mailto:info@rayovallecano.es" class="hover:text-white transition-colors">info@rayovallecano.es</a></li>
+          </ul>
+          <div class="mt-5 p-3 bg-yellow-400/10 border border-yellow-400/20 rounded-xl">
+            <p class="text-[10px] font-bold text-yellow-300 uppercase tracking-wider">Finalistas Conference League 2025/26</p>
+            <p class="text-[9px] text-neutral-400 mt-0.5">Leipzig, Alemania · 27 Mayo 2026</p>
+          </div>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[10px] text-neutral-500">
+        <span>© 2026 Rayo Vallecano de Madrid, S.A.D. Todos los derechos reservados.</span>
+        <div class="flex gap-4">
+          <a href="#" class="hover:text-neutral-300 transition-colors">Aviso Legal</a>
+          <a href="#" class="hover:text-neutral-300 transition-colors">Privacidad</a>
+          <a href="#" class="hover:text-neutral-300 transition-colors">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function switchMainTab(tab) {
+      document.querySelectorAll('.view-tab').forEach(el => {
+        el.classList.add('hidden');
+        el.classList.remove('block');
+      });
+      const view = document.getElementById('view-' + tab);
+      if (view) { view.classList.remove('hidden'); view.classList.add('block'); }
+
+      const tabs = ['inicio','equipo','club','tienda','aficion'];
+      tabs.forEach(t => {
+        const btn = document.getElementById('web-btn-' + t);
+        const ind = document.getElementById('indicator-' + t);
+        if (btn) {
+          btn.classList.remove('text-brand-red','font-bold');
+          btn.classList.add('text-neutral-600','font-semibold');
+        }
+        if (ind) ind.style.width = '0';
+      });
+      const activeBtn = document.getElementById('web-btn-' + tab);
+      const activeInd = document.getElementById('indicator-' + tab);
+      if (activeBtn) { activeBtn.classList.add('text-brand-red','font-bold'); activeBtn.classList.remove('text-neutral-600','font-semibold'); }
+      if (activeInd) activeInd.style.width = '100%';
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchSubFilter(filter) {
+      document.querySelectorAll('.sub-tab').forEach(el => el.classList.add('hidden'));
+      const sub = document.getElementById('subview-' + filter);
+      if (sub) sub.classList.remove('hidden');
+
+      document.querySelectorAll('[id^="chip-"]').forEach(btn => {
+        btn.classList.remove('bg-neutral-950','text-white','shadow-md');
+        btn.classList.add('bg-neutral-50','text-neutral-500','border','border-neutral-200');
+      });
+      const activeChip = document.getElementById('chip-' + filter);
+      if (activeChip) {
+        activeChip.classList.add('bg-neutral-950','text-white','shadow-md');
+        activeChip.classList.remove('bg-neutral-50','text-neutral-500','border','border-neutral-200');
+      }
+    }
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-drawer');
+      const icon = document.getElementById('menu-icon');
+      drawer.classList.toggle('hidden');
+      icon.className = drawer.classList.contains('hidden')
+        ? 'ph-bold ph-list text-2xl'
+        : 'ph-bold ph-x text-2xl';
+    }
+
+    function filterTienda(cat, btn) {
+      document.querySelectorAll('.tienda-filter').forEach(b => {
+        b.classList.remove('bg-neutral-950','text-white','shadow-md');
+        b.classList.add('bg-neutral-50','text-neutral-500','border','border-neutral-200');
+      });
+      btn.classList.add('bg-neutral-950','text-white','shadow-md');
+      btn.classList.remove('bg-neutral-50','text-neutral-500','border','border-neutral-200');
+
+      document.querySelectorAll('.tienda-item').forEach(item => {
+        if (cat === 'todo' || item.dataset.cat === cat) {
+          item.style.display = '';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
